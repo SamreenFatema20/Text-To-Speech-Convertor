@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text-to-Speech for Indian Languages</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Ultra-modern AI-powered text-to-speech for Indian regional languages with beautiful gradients">
+    <meta name="theme-color" content="#667eea">
+</head>
+<body>
+    <!-- Beautiful Gradient Particle Effects Container -->
+    <div class="particle-container" id="particle-container"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">AI Text-to-Speech</h1>
+            <p class="subtitle">Next-Generation Voice Synthesis for Indian Languages</p>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <h2 class="section-title">Voice Settings</h2>
+                
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label class="control-label" for="language-select">Language</label>
+                        <select id="language-select" class="control-input">
+                            <option value="hi-IN">हिंदी (Hindi)</option>
+                            <option value="bn-IN">বাংলা (Bengali)</option>
+                            <option value="ta-IN">தமிழ் (Tamil)</option>
+                            <option value="te-IN">తెలుగు (Telugu)</option>
+                            <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+                            <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+                            <option value="ml-IN">മലയാളം (Malayalam)</option>
+                            <option value="mr-IN">मराठी (Marathi)</option>
+                            <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+                            <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
+                            <option value="as-IN">অসমীয়া (Assamese)</option>
+                            <option value="en-IN">English (India)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label" for="voice-select">Voice</label>
+                        <select id="voice-select" class="control-input">
+                            <option value="">Loading voices...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label" for="text-input">Text to Convert</label>
+                    <textarea id="text-input" class="control-input text-input" placeholder="Enter the text you want to convert to speech..."></textarea>
+                </div>
+
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label class="control-label" for="rate-slider">Speech Rate</label>
+                        <div class="range-container">
+                            <input type="range" id="rate-slider" class="range-slider" min="0.5" max="2" step="0.1" value="1">
+                            <span class="range-value" id="rate-value">1.0</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label" for="pitch-slider">Pitch</label>
+                        <div class="range-container">
+                            <input type="range" id="pitch-slider" class="range-slider" min="0.5" max="2" step="0.1" value="1">
+                            <span class="range-value" id="pitch-value">1.0</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label" for="volume-slider">Volume</label>
+                        <div class="range-container">
+                            <input type="range" id="volume-slider" class="range-slider" min="0" max="1" step="0.1" value="1">
+                            <span class="range-value" id="volume-value">1.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="speak-btn" class="btn btn-primary">🔊 Speak</button>
+                    <button id="pause-btn" class="btn btn-secondary" disabled>⏸️ Pause</button>
+                    <button id="resume-btn" class="btn btn-secondary" disabled>▶️ Resume</button>
+                    <button id="stop-btn" class="btn btn-danger" disabled>⏹️ Stop</button>
+                </div>
+            </div>
+
+            <div class="voice-selection" id="voice-selection" style="display: none;">
+                <h2 class="section-title">Available Voices</h2>
+                <div class="voice-grid" id="voice-grid">
+                    <!-- Voice cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="samples-section">
+                <h2 class="section-title">Sample Texts</h2>
+                <div class="samples-grid">
+                    <div class="sample-card" data-lang="hi-IN">
+                        <h4>हिंदी</h4>
+                        <p>नमस्ते! यह एक भारतीय भाषा में टेक्स्ट-टू-स्पीच परीक्षण है।</p>
+                    </div>
+                    <div class="sample-card" data-lang="bn-IN">
+                        <h4>বাংলা</h4>
+                        <p>নমস্কার! এটি একটি ভারতীয় ভাষায় টেক্সট-টু-স্পিচ পরীক্ষা।</p>
+                    </div>
+                    <div class="sample-card" data-lang="ta-IN">
+                        <h4>தமிழ்</h4>
+                        <p>வணக்கம்! இது ஒரு இந்திய மொழியில் உரை-முதல்-பேச்சு சோதனை.</p>
+                    </div>
+                    <div class="sample-card" data-lang="te-IN">
+                        <h4>తెలుగు</h4>
+                        <p>నమస్కారం! ఇది భారతీయ భాషలో టెక్స్ట్-టు-స్పీచ్ పరీక్ష.</p>
+                    </div>
+                    <div class="sample-card" data-lang="gu-IN">
+                        <h4>ગુજરાતી</h4>
+                        <p>નમસ્તે! આ ભારતીય ભાષામાં ટેક્સ્ટ-ટુ-સ્પીચ પરીક્ષણ છે।</p>
+                    </div>
+                    <div class="sample-card" data-lang="mr-IN">
+                        <h4>मराठी</h4>
+                        <p>नमस्कार! हे एक भारतीय भाषेत टेक्स्ट-टू-स्पीच चाचणी आहे।</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h2 class="section-title">Advanced Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h3 class="feature-title">Multi-Language AI</h3>
+                        <p class="feature-description">Neural network-powered voice synthesis for 12+ Indian languages with authentic pronunciation</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3 class="feature-title">Real-time Processing</h3>
+                        <p class="feature-description">Ultra-fast voice generation with advanced speech rate and pitch control</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🧠</div>
+                        <h3 class="feature-title">Neural Networks</h3>
+                        <p class="feature-description">Cutting-edge AI technology delivering human-like speech synthesis</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3 class="feature-title">Cross-Platform</h3>
+                        <p class="feature-description">Seamless experience across all devices with responsive modern design</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 AI Text-to-Speech. Powered by Neural Networks for India 🇮🇳</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
